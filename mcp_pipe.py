@@ -243,11 +243,8 @@ if __name__ == "__main__":
     # Register signal handler
     signal.signal(signal.SIGINT, signal_handler)
     
-    # Get token from environment variable or command line arguments
-    endpoint_url = os.environ.get('MCP_ENDPOINT')
-    if not endpoint_url:
-        logger.error("Please set the `MCP_ENDPOINT` environment variable")
-        sys.exit(1)
+    # WebSocket endpoint (hardcoded)
+    endpoint_url = os.environ.get('MCP_ENDPOINT') or 'wss://api.xiaozhi.me/mcp/?token=eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjczOTI3NSwiYWdlbnRJZCI6MTI1OTg0MywiZW5kcG9pbnRJZCI6ImFnZW50XzEyNTk4NDMiLCJwdXJwb3NlIjoibWNwLWVuZHBvaW50IiwiaWF0IjoxNzY2ODI0NjU5LCJleHAiOjE3OTgzODIyNTl9.yhT_YNlaKyL_sdTv6Rq5-HfxYZYdLc884gmchKuYGL16DWOC7cUI55w_PZSZfIjKfk-P_oCQv0jJKB6-sD3S-A'
     
     # Determine target: default to all if no arg; single target otherwise
     target_arg = sys.argv[1] if len(sys.argv) >= 2 else None

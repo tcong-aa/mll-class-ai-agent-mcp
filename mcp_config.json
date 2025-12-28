@@ -5,6 +5,11 @@
       "command": "python",
       "args": ["-m", "calculator"]
     },
+    "binance-crypto": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["binance_mcp.py"]
+    },
     "remote-sse-server": {
       "type": "sse",
       "url": "https://api.example.com/sse",
